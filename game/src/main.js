@@ -38,6 +38,14 @@ function restart(seed = Math.floor(Math.random() * 1e9) + 1) {
   draw();
 }
 
+// A clicked button keeps keyboard focus, so the next Enter or Space meant for
+// the game would press that button a second time — banking an empty word, or
+// worse, dealing a fresh rack by accident. Hand focus back to the page after
+// every button press so keys always belong to the rack.
+for (const button of document.querySelectorAll('button')) {
+  button.addEventListener('click', () => button.blur());
+}
+
 document.getElementById('bank').addEventListener('click', bankWord);
 document.getElementById('clear').addEventListener('click', () => { picked = []; draw(); });
 document.getElementById('shuffle').addEventListener('click', () => {
