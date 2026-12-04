@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter Tax — a word game about sacrificing letters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>The Letter Tax</h1>
+    <p class="tagline">Every word you play, the Taxman confiscates its first letter — for good.</p>
+  </header>
+
+  <div id="layout">
+    <aside id="howto" aria-label="How to play">
+      <h2>How to play</h2>
+      <ol>
+        <li>Build a word of <strong>3+ letters</strong> from your 9-tile rack.</li>
+        <li>When you bank it, the Taxman <strong>confiscates its first letter</strong>: every tile of that letter vanishes and is never dealt again.</li>
+        <li>Reach <strong>190 points in 10 words</strong> to beat him. Longer words pay a bonus; 7+ tiles hit the jackpot.</li>
+        <li>Sacrifice junk letters first. Start a word with a vowel and you may never see that vowel again!</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> click tiles or type letters ·
+        <kbd>Enter</kbd> bank word · <kbd>Backspace</kbd> undo ·
+        <kbd>Esc</kbd> clear · buttons for shuffle, hint (−15) and a fresh rack (costs a turn).</p>
+    </aside>
+
+    <section id="board" aria-label="Game board">
+      <div id="scorebar">
+        <div class="scorebox"><span class="label">Score</span><span id="score">0</span></div>
+        <div id="progresswrap">
+          <div id="progress"><div id="progressfill"></div></div>
+          <div id="progresstext">0 / 220 to beat the Taxman</div>
+        </div>
+        <div class="scorebox"><span class="label">Words left</span><span id="turns">10</span></div>
+      </div>
+
+      <div id="wordline" aria-label="Word you are building"></div>
+      <div id="rack" aria-label="Letter rack"></div>
+      <p id="message" role="status"></p>
+
+      <div id="buttons">
+        <button id="bank" class="primary">Bank word ⏎</button>
+        <button id="clear">Clear</button>
+        <button id="shuffle">Shuffle</button>
+        <button id="hint">Hint −15</button>
+        <button id="fresh">Fresh rack</button>
+        <button id="restart">Restart</button>
+      </div>
+    </section>
+
+    <aside id="ledgerpanel" aria-label="Ledger">
+      <h2>The ledger</h2>
+      <div id="taxedrow"><span class="label">Taxed away:</span><span id="taxed">—</span></div>
+      <ol id="ledger"></ol>
+      <p id="ledgerempty">No words banked yet.<br>Your first letter is already doomed.</p>
+    </aside>
+  </div>
+
+  <div id="endcard" hidden>
+    <div id="endinner">
+      <div id="endstamp">PAID IN FULL</div>
+      <h2 id="endtitle">You beat the Taxman!</h2>
+      <p id="enddetail"></p>
+      <button id="again" class="primary big">Play again</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
